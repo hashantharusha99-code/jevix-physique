@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050914" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<title>Jevix Physique v7 — 4-Day Aesthetic Band &amp; Gripper Coach</title>
+<title>Jevix Physique v8 — Band &amp; Gripper Aesthetic Coach</title>
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300f0ff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%23050914'/%3E%3Ccircle cx='64' cy='64' r='48' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Ctext x='64' y='79' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='900' font-size='44' fill='url(%23g)'%3EJX%3C/text%3E%3C/svg%3E" />
 <style>
@@ -557,6 +557,62 @@
   .pf-bar.low { background: linear-gradient(180deg, var(--amber), #b45309); }
   .pf-bar.hi { background: linear-gradient(180deg, var(--green), #0ea5e9); }
   .pf-lbl { font-size: 6.5px; color: var(--muted); font-weight: 700; }
+
+
+  /* ==================== v8: EDGE-TO-EDGE FULL-SCREEN SIZING (NO WASTED SPACE) ==================== */
+  .hdr { padding: max(env(safe-area-inset-top, 0px), 18px) 10px 6px 10px !important; }
+  .main { padding: 5px 6px 4px 6px !important; }
+  .scr { gap: 5px !important; }
+  .cmode { gap: 5px !important; }
+  .hero { padding: 10px 12px !important; gap: 6px !important; }
+  .hero h2 { font-size: 16px !important; }
+  .hero p { font-size: 10px !important; }
+  .hchip { min-width: 48px !important; padding: 5px 7px !important; }
+  .hchip b { font-size: 12.5px !important; }
+  .ex-row { padding: 8px 10px !important; gap: 10px !important; }
+  .ex-thumb { width: 54px !important; height: 54px !important; flex: 0 0 54px !important; }
+  .ex-mid .nm { font-size: 12px !important; }
+  .ex-mid .sb { font-size: 9.5px !important; }
+  .ex-rt .st { font-size: 11px !important; }
+  .demo-stage {
+    flex: 1 1 56% !important; min-height: 240px !important;
+    border-radius: 14px !important;
+  }
+  .demo-frame {
+    width: 100% !important; height: 100% !important;
+    object-fit: cover !important;
+    object-position: center center !important;
+  }
+  .deck { padding: 10px 11px !important; gap: 6px !important; }
+  .dk-name { font-size: 15.5px !important; }
+  .dk-mus { font-size: 9.5px !important; }
+  .gear-bar { font-size: 10px !important; padding: 5px 9px !important; }
+  .cue-box { font-size: 10.5px !important; padding: 6px 9px !important; line-height: 1.35 !important; }
+  .btn-main, .btn-ok { height: 46px !important; font-size: 12.5px !important; }
+  .btn-tmr { height: 46px !important; min-width: 98px !important; font-size: 11.5px !important; }
+  .bnav { padding: 5px 8px max(env(safe-area-inset-bottom, 0px), 8px) 8px !important; }
+  .nb { padding: 6px 4px !important; }
+  .nb svg { width: 20px !important; height: 20px !important; }
+  .nb span { font-size: 9.5px !important; }
+  .day-b { padding: 6px 1px !important; font-size: 9px !important; }
+  .day-b .tag { font-size: 7px !important; }
+  .sub-tabs { padding: 3px !important; }
+  .stab { font-size: 10px !important; padding: 7px 2px !important; }
+  .wk-row { padding: 10px 11px !important; }
+  .r-ring { width: 162px !important; height: 162px !important; }
+  .r-nxt { max-width: 100% !important; width: 100% !important; }
+
+  /* Active breathing / tension pulse while animated demo plays */
+  .demo-stage.anim-live .demo-frame.visible {
+    animation: demoMotion 1.9s ease-in-out infinite;
+  }
+  @keyframes demoMotion {
+    0%, 100% { transform: scale(1.0); }
+    50% { transform: scale(1.045); }
+  }
+  .demo-stage.anim-paused .demo-frame.visible {
+    animation: none !important;
+  }
 
 </style>
 </head>
@@ -1742,7 +1798,7 @@
   function getMediaFor(ex) {
     for (const ext of ['gif', 'webp', 'jpg', 'png']) {
       const fn = `${ex.id}.${ext}`.toLowerCase();
-      if (customMediaSet.has(fn)) return { type: 'custom', start: `media/${ex.id}.${ext}?v=7`, peak: null, label: 'CUSTOM GIF' };
+      if (customMediaSet.has(fn)) return { type: 'custom', start: `media/${ex.id}.${ext}?v=8`, peak: null, label: 'CUSTOM GIF' };
     }
     if (ex.mediaStart) {
       return { type: 'repdb', start: ex.mediaStart, peak: ex.mediaPeak || null, label: ex.mediaPeak ? (ex.isCustom ? 'ANIMATED LOOP' : 'SIMILAR DEMO') : 'HOLD POSE' };
@@ -1763,7 +1819,7 @@
       this.timer = null; this.playing = true; this.speed = 1.0; this.frame = 0;
       this.currentId = null; this.hasTwo = false;
     }
-    stop() { clearInterval(this.timer); this.timer = null; }
+    stop() { clearInterval(this.timer); this.timer = null; this.stage.classList.remove('anim-live'); this.stage.classList.add('anim-paused'); }
     clear() {
       this.stop();
       this.f1.classList.remove('visible'); this.f2.classList.remove('visible');
@@ -1794,6 +1850,8 @@
     }
     restartLoop() {
       this.stop();
+      this.stage.classList.toggle('anim-live', !!this.playing);
+      this.stage.classList.toggle('anim-paused', !this.playing);
       if (!this.hasTwo || !this.playing) return;
       this.timer = setInterval(() => {
         this.frame = 1 - this.frame;
@@ -2464,7 +2522,7 @@
 
   function refreshAll() { refreshHdr(); renderWeekStrip(); renderCoachHome(); renderPlan(); renderFuel(); renderProf(); }
 
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=7').catch(() => {});
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js?v=8').catch(() => {});
 
 
   /* =========================================================================
